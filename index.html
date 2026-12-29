@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob:; media-src blob:; connect-src https://eyucvppoarhzdegghvro.supabase.co wss://eyucvppoarhzdegghvro.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Робоче</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0b0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Робоче">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="plan.css">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<p id="offline" role="status" hidden>Немає інтернету. Недописане лишається на цьому пристрої.</p>
+<div id="gate" hidden>
+  <h1 id="gatetitle">Вхід</h1>
+  <form id="loginform" novalidate>
+    <label><span>Пошта</span><input id="email" type="email" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+    <label><span>Пароль</span><input id="password" type="password" autocomplete="current-password"></label>
+    <button type="submit" id="loginbtn">Увійти</button>
+  </form>
+  <button type="button" id="retryload" hidden>Спробувати ще раз</button>
+  <p id="gatemsg" role="status"></p>
+</div>
+<div id="app" hidden>
+<main id="main">
+  <div class="screen" id="s-sohodni">
+    <header class="hero">
+      <img id="heroimg" alt="" hidden>
+      <div class="wrap">
+        <h1 tabindex="-1" id="herotitle"></h1>
+        <p class="count" id="count"></p>
+      </div>
+    </header>
+    <div class="wrap" id="today"></div>
+  </div>
+  <div class="screen" id="s-kontent"><div class="wrap">
+    <h1 tabindex="-1">Контент</h1>
+    <div id="content"></div>
+  </div></div>
+  <div class="screen" id="s-zniomka"><div class="wrap">
+    <h1 tabindex="-1">Зйомка</h1>
+    <p class="muted">Відмічай, що вже знято.</p>
+    <div id="shoot"></div>
+  </div></div>
+  <div class="screen" id="s-doroha"><div class="wrap">
+    <h1 tabindex="-1" id="roadtitle">Дорога</h1>
+    <div id="road"></div>
+  </div></div>
+  <div class="screen" id="s-kontsert"><div class="wrap">
+    <h1 tabindex="-1">Концерт</h1>
+    <p class="muted" id="giglead"></p>
+    <div id="gig"></div>
+  </div></div>
+  <div class="screen" id="s-rezultaty"><div class="wrap">
+    <h1 tabindex="-1">Результати</h1>
+    <p class="muted">Впиши цифри з Instagram після кожної публікації.</p>
+    <section class="block" id="how"></section>
+    <section class="block" id="res"></section>
+  </div></div>
+  <p class="wrap muted" id="loading">Відкриваю…</p>
+</main>
+<p class="savenote" id="savenote" role="status"></p>
+
+<div id="editor" role="dialog" aria-modal="true" aria-labelledby="edtitle" hidden></div>
+<nav id="navbar" aria-label="Екрани"></nav>
+</div>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="db.js"></script>
+<script src="shell.js"></script>
+<script src="plan.js"></script>
+</body>
+</html>

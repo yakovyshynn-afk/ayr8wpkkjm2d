@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob:; media-src blob:; connect-src https://eyucvppoarhzdegghvro.supabase.co wss://eyucvppoarhzdegghvro.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Робоче</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0b0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Робоче">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="montazh.css">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<p id="offline" role="status" hidden>Немає інтернету. Недописане лишається на цьому пристрої.</p>
+<div id="gate" hidden>
+  <h1 id="gatetitle">Вхід</h1>
+  <form id="loginform" novalidate>
+    <label><span>Пошта</span><input id="email" type="email" autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+    <label><span>Пароль</span><input id="password" type="password" autocomplete="current-password"></label>
+    <button type="submit" id="loginbtn">Увійти</button>
+  </form>
+  <button type="button" id="retryload" hidden>Спробувати ще раз</button>
+  <p id="gatemsg" role="status"></p>
+</div>
+<div id="app" hidden>
+<main>
+  <section id="list" class="wrap" hidden>
+    <h1 tabindex="-1">Монтажна</h1>
+    <p class="muted">Чернетки рілсів. Дивись і лишай правки по секундах.</p>
+    <ul class="reels" id="reels"></ul>
+    <div class="row tools"><button type="button" id="newreel">Новий рілс</button></div>
+    <p class="muted small tools" id="usage"></p>
+  </section>
+
+  <section id="view" class="wrap" hidden>
+    <div class="top">
+      <button type="button" id="back">Усі рілси</button>
+      <h1 tabindex="-1" id="title"></h1>
+      <span class="status" id="status"></span>
+    </div>
+    
+    <div class="cols">
+      <div class="left">
+        <div id="stage">
+          <div class="versions" id="versions" role="group" aria-label="Версія"></div>
+          <div class="frame" id="frame">
+            <video id="video" playsinline preload="auto"></video>
+            <div class="zones" id="zones" hidden>
+              <div class="z-top">Шапка «Reels» і камера</div>
+              <div class="z-right">Кнопки</div>
+              <div class="z-bottom">Нік, підпис і назва музики</div>
+            </div>
+            <div class="pin" id="pin" hidden></div>
+            <button type="button" class="tap" id="tap" aria-label="Грати або пауза"></button>
+            <div class="load" id="load">
+              <p id="loadtext" role="status"></p>
+              <progress id="loadbar" max="1" value="0" aria-label="Завантаження відео"></progress>
+              <button type="button" id="retry" hidden>Спробувати ще раз</button>
+            </div>
+          </div>
+          <div class="time"><span id="now">0:00,0</span><span id="dur"></span></div>
+          <div class="line" id="line" role="slider" tabindex="0" aria-label="Смуга часу" aria-valuemin="0"></div>
+          <div class="main">
+            <button type="button" id="play">Грати</button>
+            <button type="button" id="here" class="primary">Правка тут</button>
+          </div>
+          <div class="steps" role="group" aria-label="Перемотка">
+            <button type="button" data-s="-5" aria-label="Назад 5 секунд">−5 с</button>
+            <button type="button" data-s="-1" aria-label="Назад 1 секунда">−1 с</button>
+            <button type="button" data-f="-1" aria-label="Попередній кадр">−кадр</button>
+            <button type="button" data-f="1" aria-label="Наступний кадр">+кадр</button>
+            <button type="button" data-s="1" aria-label="Вперед 1 секунда">+1 с</button>
+            <button type="button" data-s="5" aria-label="Вперед 5 секунд">+5 с</button>
+          </div>
+          <div class="group"><p>Швидкість</p>
+            <div class="three" role="radiogroup" aria-label="Швидкість" id="speed">
+              <button type="button" role="radio" data-r="0.5">0,5</button>
+              <button type="button" role="radio" data-r="1">1</button>
+              <button type="button" role="radio" data-r="1.5">1,5</button>
+            </div>
+          </div>
+          <div class="group"><p id="looplabel">Повтор відрізка</p>
+            <div class="three">
+              <button type="button" id="la">Від цієї</button>
+              <button type="button" id="lb">До цієї</button>
+              <button type="button" id="lon" aria-pressed="false">Повторювати</button>
+            </div>
+          </div>
+          <div class="group"><button type="button" id="zbtn" aria-pressed="false" style="width:100%">Зони Instagram</button></div>
+          <p class="keys">Пробіл: пауза. Стрілки: 1 с (із Shift 5 с). Кома й крапка: кадр. M: правка.</p>
+        </div>
+
+        <div id="trans" class="panel">
+          <h2>Текст мови</h2>
+          <ol class="speech" id="speech"></ol>
+        </div>
+      </div>
+
+      <div class="right">
+        <form id="form" class="panel" hidden novalidate>
+          <h2 id="ftitle"></h2>
+          <p class="when" id="fwhen"></p>
+          <p class="msg" id="fremote" role="status"></p>
+          <div class="row" id="ftimes">
+            <button type="button" id="fnow">Секунда = зараз</button>
+            <button type="button" id="fend">Кінець тут</button>
+            <button type="button" id="fnoend">Без відрізка</button>
+          </div>
+          <p class="label" id="kindlabel">Тип</p>
+          <div class="chips" role="radiogroup" aria-labelledby="kindlabel" id="kinds"></div>
+          <p class="label">Швидко</p>
+          <div class="chips quick" id="quick"></div>
+          <p class="label"><label for="ftext">Що зробити</label></p>
+          <textarea id="ftext" maxlength="2000" rows="3"></textarea>
+          <div class="row" id="fpointrow" style="margin-top:8px">
+            <button type="button" id="fpoint" aria-pressed="false">Точка на кадрі</button>
+            <button type="button" id="fnopoint">Прибрати точку</button>
+          </div>
+          <p class="msg" id="fmsg" role="status"></p>
+          <div id="fask" class="row" style="margin-top:10px" hidden>
+            <span class="small">Відкинути написане?</span>
+            <button type="button" id="fdrop">Відкинути</button>
+            <button type="button" id="fkeep">Лишитись</button>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button type="submit" class="primary">Зберегти правку</button>
+            <button type="button" id="fcancel">Скасувати</button>
+          </div>
+        </form>
+
+        <div id="notes" class="panel">
+          <div class="row" style="justify-content:space-between">
+            <h2>Правки</h2>
+            <button type="button" id="general">Загальна правка</button>
+          </div>
+          <div id="notelist"></div>
+          <div class="submit">
+            <p class="msg" id="smsg" role="status"></p>
+            <div class="row" id="sbuttons"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" id="reeltools" style="margin-top:14px"></div>
+  </section>
+
+  <div class="wrap">
+    <form id="upload" class="panel" hidden novalidate>
+      <h2 id="uptitle">Нова версія</h2>
+      <label class="field"><span>Коротке ім'я латиницею (a-z, цифри, дефіс)</span><input id="upid" autocapitalize="off" spellcheck="false" maxlength="40"></label>
+      <label class="field"><span>Назва</span><input id="upname" maxlength="200"></label>
+      <label class="field"><span>Картка в плані (необов'язково)</span><input id="upcard" autocapitalize="off" spellcheck="false" maxlength="60"></label>
+      <label class="field"><span>Відео mp4, до 50 МБ</span><input id="upvideo" type="file" accept="video/mp4"></label>
+      <label class="field"><span>Постер (jpg, png, webp)</span><input id="upposter" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <label class="field"><span>Таймінги JSON: duration, changes, transcript, cuts</span><textarea id="upjson" rows="6" spellcheck="false"></textarea></label>
+      <p class="msg" id="upmsg" role="status"></p>
+      <div class="row tools"><button type="submit" class="primary" id="upgo">Завантажити</button><button type="button" id="upcancel">Закрити</button></div>
+    </form>
+  </div>
+
+  <div class="wrap" id="boot" style="padding-top:28px"><p class="muted" id="boottext">Відкриваю монтажну…</p><button type="button" id="bootretry" hidden style="margin-top:10px">Спробувати ще раз</button></div>
+</main>
+<p class="savenote" id="savenote" role="status"></p>
+<nav id="navbar" aria-label="Екрани"></nav>
+</div>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="db.js"></script>
+<script src="shell.js"></script>
+<script src="montazh.js"></script>
+</body>
+</html>
